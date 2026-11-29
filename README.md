@@ -16,17 +16,15 @@ EvaluatorDPT S12C9 accepts **Context + Objective** and returns native **YES / NO
 
 The 91.91% result is agreement between the frozen 38-to-3 runtime and the model's own Decision output; it is not gold-label accuracy.
 
-### Specialized strengths
+### Capability coverage
 
 | Specialty | EvaluatorDPT S12C9 | Status |
 |---|---|---|
-| Command governance and action boundaries | 98.33% Macro-F1 on the same 180 reviewed cases used for the Decima comparison | Verified |
-| Evidence sufficiency and policy decisions | 100.00% Macro-F1 on the same 120 reviewed cases used for the Decision-0 comparison | Verified |
+| Command governance and action boundaries | 98.33% Macro-F1 on a 180-record reviewed diagnostic | Verified |
+| Evidence sufficiency and policy decisions | 100.00% Macro-F1 on a 120-record reviewed diagnostic | Verified |
 | Explicit YES / NO / TBD decisions | Native three-class output | Supported |
 | Raw Values and Emotion evidence | Native V10 + E28 outputs | Supported |
-| Candidate selection, routing, extraction and tool selection | JevBench-style skills remain below the specialized Strands result | Planned — Capability enhancement |
-
-Decima and Decision-0 results are exploratory same-case comparisons. The JevBench adapter result is not a native-runtime equivalence claim.
+| Candidate selection, routing, extraction and tool selection | Additional development required | Planned — Capability enhancement |
 
 EvaluatorDPT is a bounded decision component for AI workflows that require reviewability, controlled automation, and explicit fallback behavior. It is built for governed operational settings where systems must expose uncertainty, preserve routing discipline, and support audit records at deployment time.
 
@@ -68,7 +66,7 @@ The central operational pattern is separation between model distribution and dep
 
 ## Public Evidence Position
 
-The public release includes evaluation evidence for the currently released model lineage, but those numbers are supporting release artifacts rather than the main identity of the repository. The primary public claim is operational: bounded routing, governed fallback behavior, policy-separable deployment, and auditable decision handling.
+The repository records evaluation evidence for the selected S12C9 research checkpoint. No model weights, configuration, or tokenizer artifacts are distributed here. The primary public claim is operational: bounded routing, governed fallback behavior, policy-separable deployment, and auditable decision handling.
 
 Release-specific metrics, calibration summaries, ablations, and robustness notes are maintained under `evaluation/` and the model card.
 
@@ -90,5 +88,5 @@ This repository is a curated public release. It is intended to show the operatio
 ## License
 
 - Repository code and documentation: MIT, see `LICENSE`.
-- Model artifacts: CC BY-NC 4.0 for non-commercial research and evaluation use.
+- Model artifacts are private and are not distributed from this repository.
 - Training data is not redistributed in this repository. Source datasets remain governed by their original licenses and terms.

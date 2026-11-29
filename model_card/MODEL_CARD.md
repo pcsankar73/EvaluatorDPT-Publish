@@ -12,6 +12,7 @@
 | Max sequence length | 128 |
 | Input | Context + Objective |
 | Native output | YES / NO / TBD probabilities + raw V10 (10) + raw E28 (28) activations |
+| Distribution status | Private; no weights or tokenizer artifacts are published |
 
 ## Purpose
 
@@ -41,38 +42,24 @@ Do not use the model as a standalone decision authority for medical diagnosis, l
 | Evaluation | N | Macro F1 / Agreement | Status |
 |---|---:|---:|---|
 | Family-separated reasoning | 600 | **0.9550 Macro-F1** | Verified |
+| Current reasoning development | 600 | **0.9517 Macro-F1** | Verified |
+| Historical reasoning | 1,350 | **0.8981 Macro-F1** | Verified |
+| DS-L retained decision/NLI evaluation | 44,597 | **0.7818 Macro-F1** | Verified |
 | New C9 challenge set | 604 | **0.5913 Macro-F1** | Verified |
 | 38-to-3 runtime vs frozen Decision | 3,795 | **0.9191 agreement** | Verified |
 
-The runtime result measures agreement with the model Decision, not accuracy against gold labels. Decima and Decision-0 comparisons are exploratory same-case evidence. The Strands comparison uses a frozen adapter and does not establish native-runtime equivalence.
-
-## Earlier Public-Release Lineage
-
-The following metrics describe the earlier 2026-05-26 public-release setup. They are preserved for lineage and should not be substituted for the named S12C9 evaluations above.
-
-| Split | N | Accuracy | Macro F1 |
-|---|---:|---:|---:|
-| Validation | 44,404 | 0.8224 | 0.8213 |
-| Test | 44,597 | 0.8260 | 0.8252 |
-
-Decision-class F1 for the released evaluation setup:
-
-| Class | F1 |
-|---|---:|
-| Positive route | 0.8314 |
-| Negative route | 0.8486 |
-| Deferral route | 0.7956 |
-
-Additional evidence:
-
-- Validation ECE: 0.0338
-- Multi-seed validation stability: PASS, std=0.0 over seeds 42, 0, and 7
-- Forced non-deferral view: Macro F1=0.4945
-- Boundary-refined release improves calibration and high-confidence error behavior; it is not primarily a raw-F1 claim
+The runtime result measures agreement with the model Decision, not accuracy against gold labels. Results are specific to their named datasets and are not universal performance claims.
 
 ## Auxiliary Outputs
 
-S12C9 preserves all ten V10 and twenty-eight E28 raw activations. Native threshold F1 remains weak, so raw continuous signals are retained rather than converted into hard semantic claims. A frozen calibrated 38-to-3 runtime reaches 91.91% agreement with S12C9's Decision output.
+S12C9 preserves all ten V10 and twenty-eight E28 raw activations. Native threshold F1 remains weak, so raw continuous signals are retained rather than converted into hard semantic claims.
+
+| Head | Validation records | Native micro-F1 @ 0.5 | Micro average precision |
+|---|---:|---:|---:|
+| V10 | 713 | 0.1818 | 0.2434 |
+| E28 non-neutral | 3,063 | 0.0850 | 0.3449 |
+
+A separately frozen calibrated 38-to-3 runtime reaches 91.91% agreement with S12C9's Decision output. It was excluded from base-model F1 evaluation.
 
 ## Deployment Pattern
 
@@ -90,4 +77,6 @@ The recommended deployment pattern is policy-separable:
 - The registered S12C9 evaluation path is one 128-token window; long-context native equivalence remains a planned capability enhancement.
 - Deferral is a governed output, not a guarantee of correctness.
 - Generalization varies materially by dataset and domain; the 59.13% new challenge-set score is the appropriate caution against reading the 95.50% reasoning-suite result as universal performance.
+- Candidate selection, routing, extraction, ordinal decisions, and tool selection remain development opportunities.
+- The checkpoint is not distributed from GitHub or Hugging Face.
 - Public evidence supports review; it does not replace deployment-specific governance.
