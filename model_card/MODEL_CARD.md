@@ -1,16 +1,17 @@
-# Model Card - EvaluatorDPT (Release: 2026-05-26)
+# Model Card — EvaluatorDPT S12C9 (Selected: 2026-11-28)
 
 ## Model Identity
 
 | Field | Value |
 |---|---|
-| Model name | EvaluatorDPT |
-| Release date | 2026-05-26 |
-| Model version | Boundary-refined release |
+| Model name | EvaluatorDPT S12C9 |
+| Selection date | 2026-11-28 |
+| Model version | S12-C9 Gold Epoch 4 |
+| Checkpoint SHA-256 | `8050744b1333e2800a16f0e1a3b237e204938e0c2322fbdaed949bf9bb700df0` |
 | Base model | `bert-base-uncased` |
 | Max sequence length | 128 |
-| Primary output type | Bounded decision distribution with governed routing support |
-| Evaluation dataset | Fixed held-out validation and test splits |
+| Input | Context + Objective |
+| Native output | YES / NO / TBD probabilities + raw V10 (10) + raw E28 (28) activations |
 
 ## Purpose
 
@@ -35,9 +36,19 @@ The model is not intended to act as a standalone authority. It should be deploye
 
 Do not use the model as a standalone decision authority for medical diagnosis, legal adjudication, emergency response, autonomous weapons, credit decisions, employment decisions, or other regulated decisions without an approved governance process and human oversight.
 
-## Release-Specific Metrics
+## S12C9 Evidence
 
-The following metrics describe the released evaluation setup. They are evidence for the public release, not the complete statement of the repository's scope or long-term research direction.
+| Evaluation | N | Macro F1 / Agreement | Status |
+|---|---:|---:|---|
+| Family-separated reasoning | 600 | **0.9550 Macro-F1** | Verified |
+| New C9 challenge set | 604 | **0.5913 Macro-F1** | Verified |
+| 38-to-3 runtime vs frozen Decision | 3,795 | **0.9191 agreement** | Verified |
+
+The runtime result measures agreement with the model Decision, not accuracy against gold labels. Decima and Decision-0 comparisons are exploratory same-case evidence. The Strands comparison uses a frozen adapter and does not establish native-runtime equivalence.
+
+## Earlier Public-Release Lineage
+
+The following metrics describe the earlier 2026-05-26 public-release setup. They are preserved for lineage and should not be substituted for the named S12C9 evaluations above.
 
 | Split | N | Accuracy | Macro F1 |
 |---|---:|---:|---:|
@@ -61,7 +72,7 @@ Additional evidence:
 
 ## Auxiliary Outputs
 
-The evaluated system includes auxiliary signal pathways that may support richer operational instrumentation. For the public release, only the validated bounded-decision behavior should be treated as a deployment claim. Auxiliary channels require separate validation before operational use.
+S12C9 preserves all ten V10 and twenty-eight E28 raw activations. Native threshold F1 remains weak, so raw continuous signals are retained rather than converted into hard semantic claims. A frozen calibrated 38-to-3 runtime reaches 91.91% agreement with S12C9's Decision output.
 
 ## Deployment Pattern
 
@@ -76,6 +87,7 @@ The recommended deployment pattern is policy-separable:
 
 - Results are specific to the evaluated corpus and the released setup.
 - New domains require separate validation, calibration review, threshold selection, and error audit.
-- The model truncates inputs to 128 tokens.
+- The registered S12C9 evaluation path is one 128-token window; long-context native equivalence remains a planned capability enhancement.
 - Deferral is a governed output, not a guarantee of correctness.
+- Generalization varies materially by dataset and domain; the 59.13% new challenge-set score is the appropriate caution against reading the 95.50% reasoning-suite result as universal performance.
 - Public evidence supports review; it does not replace deployment-specific governance.
