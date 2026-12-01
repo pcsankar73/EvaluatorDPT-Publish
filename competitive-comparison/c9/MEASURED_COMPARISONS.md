@@ -1,0 +1,30 @@
+# Measured Comparisons
+
+## Frozen same-case diagnostics
+
+| Reviewed diagnostic | Records | EvaluatorDPT S12C9 | Comparator |
+|---|---:|---:|---:|
+| Command governance, read-only boundaries, and secret detection | 180 | **98.33% Macro-F1** | Decima 26.46% |
+| Evidence sufficiency and policy application | 120 | **100.00% Macro-F1** | Decision-0 67.74% |
+
+These are exploratory frozen same-case comparisons with multi-AI reference labels. They are not universal product rankings.
+
+## Competitor-native and published context
+
+| Evaluation | EvaluatorDPT S12C9 | Comparator | Interpretation |
+|---|---:|---:|---|
+| Decima AgentBench Fresh, 40 records | 51.47% Macro-F1 | **Decima 91.09%** | Decima leads on its native specialist benchmark |
+| JevBench public, 231 records | 37.66% adapted accuracy | Strands published native 76.19% | Not a head-to-head result; runtimes and context handling differ |
+
+EvaluatorDPT's 37.66% result must be called the **C9 JevBench-adapted score**. The frozen adapter processed one candidate at a time and truncated 111 records; Strands' published result is native at 4,096 tokens.
+
+## EvaluatorDPT evidence context
+
+| Dataset | Records | Macro-F1 |
+|---|---:|---:|
+| Family-separated reasoning | 600 | **95.50%** |
+| Historical reasoning | 1,350 | **89.81%** |
+| DS-L retained Decision/NLI | 44,597 | **78.18%** |
+| New C9 challenge set | 604 | **59.13%** |
+
+Results are dataset-specific. The challenge-set score is included to show the measured generalization boundary.
