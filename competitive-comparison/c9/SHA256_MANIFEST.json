@@ -1,6 +1,5 @@
 {
   "schema_version": "sha256-manifest.v1",
-  "created_date": "2026-12-01",
   "files": [
     {
       "path": "ARCHITECTURE_CAPABILITY_MATRIX.md",
@@ -9,25 +8,23 @@
     },
     {
       "path": "CLAIMS_AND_CAVEATS.md",
-      "bytes": 1008,
-      "sha256": "5779de6dabe73b334e7b03b317b307dcf308c073a04cd5a0f4d2036d00434738"
+      "bytes": 1244,
+      "sha256": "e8804a3914f7ad050df106615dabe2e234752121960187025cacb38a822c153f"
     },
     {
       "path": "MEASURED_COMPARISONS.md",
-      "bytes": 1500,
-      "sha256": "37a256ec62175787718d414d1a51458ce99767a848400b6e37e9f055114ec037"
+      "bytes": 2424,
+      "sha256": "153ce05f2ff12765f15896ce1b76a4005f781e04becefb3783acdca1c18099aa"
+    },
+    {
+      "path": "README.md",
+      "bytes": 871,
+      "sha256": "cc00c3b74ec2c49932767b09ed6b4d8ff748d2101e550c610dd9bda144bd2d29"
     },
     {
       "path": "SALES_BRIEF.md",
-      "bytes": 1413,
-      "sha256": "3bfe82941282564b9bf4aae37b97228d28bdb6e36b53640cf02524850d36d953"
+      "bytes": 1640,
+      "sha256": "40b5b1d6f6c518b47586b87f4310a8cf6ee80184dc15d2d92897df788f165013"
     }
-  ],
-  "exclusions": [
-    "model weights",
-    "datasets",
-    "raw predictions",
-    "private filesystem paths",
-    "proprietary runtime artifacts"
   ]
 }
