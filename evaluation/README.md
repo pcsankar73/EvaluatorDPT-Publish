@@ -4,12 +4,13 @@ Human-readable evaluation and analysis reports for the released public model lin
 
 These materials are provided as release evidence and operational review support. They should be read as release-specific validation artifacts, not as the full conceptual scope of the repository.
 
-## Available Reports
+## Current selected model
 
-- Primary evaluation summary: `evaluation/EVALUATION_REPORT.md`
-- Calibration summary: `evaluation/CALIBRATION_REPORT.md`
-- Ablation summary: `evaluation/ABLATION_REPORT.md`
-- Robustness summary: `evaluation/ROBUSTNESS_REPORT.md`
+- C10 evaluation summary: `evaluation/C10_EVALUATION_SUMMARY.md`
+- Model card: `model_card/MODEL_CARD.md`
+- Competitive evidence: `competitive-comparison/c10/`
+
+The remaining JSON files in this directory are historical S17-lineage evidence and are not the current selected S12C10 results.
 
 ## Interpretation Guidance
 
@@ -21,4 +22,5 @@ The evaluation package is intended to support:
 - deployment governance discussions
 - reproducibility checks for the released setup
 
-Raw evaluation artifacts such as logs, per-example dumps, and threshold sweeps are maintained separately as audit evidence and are not the primary public interface of the release.
+Raw evaluation artifacts such as logs, per-example dumps, and threshold sweeps are maintained separately as private audit evidence and are not the public release interface.
+

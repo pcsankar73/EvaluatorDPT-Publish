@@ -34,3 +34,7 @@ dist/
 *.tmp
 *.bak
 checkpoints/*.pt
+
+# Local presentation exports; maintained outside the public evidence repository.
+docs/EvaluatorDPT-Core-Deck_v1.pdf
+docs/EvaluatorDPT-Core-Deck_v1.pptx

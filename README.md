@@ -2,29 +2,31 @@
 
 **Auditable Operational Decision Infrastructure for Governed AI Systems**
 
-## EvaluatorDPT S12C9
+## EvaluatorDPT S12C10
 
 **Multiple decision specialties. One EvaluatorDPT model.**
 
-EvaluatorDPT S12C9 accepts **Context + Objective** and returns native **YES / NO / TBD** probabilities plus 38 raw Values and Emotion signals. The selected checkpoint is frozen under SHA-256 `8050744b1333e2800a16f0e1a3b237e204938e0c2322fbdaed949bf9bb700df0`.
+EvaluatorDPT S12C10 accepts **Context + Objective** and returns native **YES / NO / TBD** probabilities plus 38 raw Values and Emotion signals. The selected checkpoint is frozen under SHA-256 `2bdd0772c545222e6961b463a9f3bfa4ebcb77e0d34aa16da1b0b9f79b8133b6`.
 
 | Evidence | Result | Status |
 |---|---:|---|
-| Family-separated reasoning suite | **95.50% Macro-F1** (600 records) | Verified |
-| New C9 challenge set | **59.13% Macro-F1** (604 records) | Verified |
-| Values-and-emotions Decision alignment | **91.91% agreement** (3,795 records) | Verified |
+| Sealed C10 reasoning holdout | **94.89% Macro-F1** (900 records) | Verified |
+| Fixed reasoning-retention suite | **95.17% Macro-F1** (600 records) | Verified |
+| DS-L Decision/NLI evaluation | **77.52% Macro-F1** (44,597 records) | Verified |
+| Optional 38-to-3 runtime Decision agreement | **92.75% agreement** (3,795 records) | Verified |
 
-The 91.91% result is agreement between the frozen 38-to-3 runtime and the model's own Decision output; it is not gold-label accuracy.
+The three Macro-F1 results are native Decision-head evaluations. The optional 38-to-3 runtime result is agreement with the frozen C10 Decision—not gold-label accuracy—and is excluded from base-model F1.
 
 ### Capability coverage
 
-| Specialty | EvaluatorDPT S12C9 | Status |
+| Specialty | EvaluatorDPT S12C10 | Status |
 |---|---|---|
 | Command governance and action boundaries | 98.33% Macro-F1 on a 180-record reviewed diagnostic | Verified |
 | Evidence sufficiency and policy decisions | 100.00% Macro-F1 on a 120-record reviewed diagnostic | Verified |
 | Explicit YES / NO / TBD decisions | Native three-class output | Supported |
 | Raw Values and Emotion evidence | Native V10 + E28 outputs | Supported |
-| Candidate selection, routing, extraction and tool selection | Additional development required | Planned — Capability enhancement |
+| Bounded routing and tool selection | 100.00% Macro-F1 on 90 reviewed C10 skill records | Verified |
+| Cross-benchmark typed selection and long-context handling | Additional development required | Planned — Capability enhancement |
 
 EvaluatorDPT is a bounded decision component for AI workflows that require reviewability, controlled automation, and explicit fallback behavior. It is built for governed operational settings where systems must expose uncertainty, preserve routing discipline, and support audit records at deployment time.
 
@@ -66,7 +68,7 @@ The central operational pattern is separation between model distribution and dep
 
 ## Public Evidence Position
 
-The repository records evaluation evidence for the selected S12C9 research checkpoint. No model weights, configuration, or tokenizer artifacts are distributed here. The primary public claim is operational: bounded routing, governed fallback behavior, policy-separable deployment, and auditable decision handling.
+The repository records evaluation evidence for the selected S12C10 research checkpoint. No model weights, configuration, or tokenizer artifacts are distributed here. The primary public claim is operational: bounded routing, governed fallback behavior, policy-separable deployment, and auditable decision handling.
 
 Release-specific metrics, calibration summaries, ablations, and robustness notes are maintained under `evaluation/` and the model card.
 
@@ -76,6 +78,7 @@ Release-specific metrics, calibration summaries, ablations, and robustness notes
 |---|---|
 | Model card | `model_card/MODEL_CARD.md` |
 | Evaluation summary | `evaluation/` |
+| Current competitive evidence | `competitive-comparison/c10/` |
 | Governance policy | `governance/` |
 | Data schema | `data_schema/` |
 | Reproducibility commands | `reproducibility/` |

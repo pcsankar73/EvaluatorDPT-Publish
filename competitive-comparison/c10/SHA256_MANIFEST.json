@@ -1,0 +1,30 @@
+{
+  "schema_version": "sha256-manifest.v1",
+  "files": [
+    {
+      "path": "ARCHITECTURE_CAPABILITY_MATRIX.md",
+      "bytes": 2083,
+      "sha256": "899c151f9575ede217b17b212c27818f183a98412b269627b447d3277ffc2b9b"
+    },
+    {
+      "path": "CLAIMS_AND_CAVEATS.md",
+      "bytes": 1545,
+      "sha256": "58dc2c033d4b88e242ea3b3f1f467c92375a490a9bc22106c60101d0a03f43f1"
+    },
+    {
+      "path": "MEASURED_COMPARISONS.md",
+      "bytes": 2594,
+      "sha256": "4b1ad1c59dd51316bcadb691eafe2c54671b2ea82e9db05372eff30e771cd4f6"
+    },
+    {
+      "path": "README.md",
+      "bytes": 842,
+      "sha256": "df5f1546abbfc55e2864d6b3d7645b35e432210c21092e0572b47bca1c17bf5e"
+    },
+    {
+      "path": "SALES_BRIEF.md",
+      "bytes": 1683,
+      "sha256": "f58c0a9c59404933d292e6341587725575daf4747446ff77cec1765594ecb0da"
+    }
+  ]
+}
