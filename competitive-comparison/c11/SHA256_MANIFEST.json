@@ -1,0 +1,22 @@
+{
+  "ARCHITECTURE_CAPABILITY_MATRIX.md": {
+    "sha256": "dd3866cfcf690578d5a07dbbfe76fa1104a1aa5a95e22cb0f4a8085f8cfc4678",
+    "bytes": 1956
+  },
+  "CLAIMS_AND_CAVEATS.md": {
+    "sha256": "486b2a0a7a65007d679ce6c3f81bd8aa6b4a79bea08b98e00ff214053fefd862",
+    "bytes": 1149
+  },
+  "MEASURED_COMPARISONS.md": {
+    "sha256": "afcd8f8eb83153ced3ece9709ab9832b03c806beb9198de84a8eee285fdda44b",
+    "bytes": 1963
+  },
+  "README.md": {
+    "sha256": "4c870c143837e00c13406376e2f3f48ddd00986489bef73de5ec79eecc1277d0",
+    "bytes": 704
+  },
+  "SALES_BRIEF.md": {
+    "sha256": "e676b459acf9d423acbc951d7abfdaab7dfdfa4539d9e8f9987341a364a0f86d",
+    "bytes": 965
+  }
+}
