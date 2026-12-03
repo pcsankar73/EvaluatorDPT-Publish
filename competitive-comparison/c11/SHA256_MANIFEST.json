@@ -1,22 +1,22 @@
 {
   "ARCHITECTURE_CAPABILITY_MATRIX.md": {
-    "sha256": "dd3866cfcf690578d5a07dbbfe76fa1104a1aa5a95e22cb0f4a8085f8cfc4678",
-    "bytes": 1956
+    "sha256": "eebe5373392bdacb95b71bd19e260c73fa72708b424532421380a46d68da2318",
+    "bytes": 1989
   },
   "CLAIMS_AND_CAVEATS.md": {
-    "sha256": "486b2a0a7a65007d679ce6c3f81bd8aa6b4a79bea08b98e00ff214053fefd862",
-    "bytes": 1149
+    "sha256": "500212116df400c63e8a914bd07feb11fcd2af2cf7fbae7c16d7db6e25cfe57f",
+    "bytes": 1270
   },
   "MEASURED_COMPARISONS.md": {
-    "sha256": "afcd8f8eb83153ced3ece9709ab9832b03c806beb9198de84a8eee285fdda44b",
-    "bytes": 1963
+    "sha256": "588e5b32feca87ea06165cd448c58aed5ecd28160c8433a778e4afa1275fff60",
+    "bytes": 2481
   },
   "README.md": {
-    "sha256": "4c870c143837e00c13406376e2f3f48ddd00986489bef73de5ec79eecc1277d0",
-    "bytes": 704
+    "sha256": "050183a3d7676f54e1b8343f2276cf09d3670bddbd41927cab2848aecff728d1",
+    "bytes": 639
   },
   "SALES_BRIEF.md": {
-    "sha256": "e676b459acf9d423acbc951d7abfdaab7dfdfa4539d9e8f9987341a364a0f86d",
-    "bytes": 965
+    "sha256": "1e955d442d32d4ad27490c4352c56e617a0ee4668353fa6f6432640806058023",
+    "bytes": 1182
   }
 }

@@ -2,32 +2,32 @@
 
 **Auditable Operational Decision Infrastructure for Governed AI Systems**
 
-## EvaluatorDPT S12C11
+## EvaluatorDPT
 
 **Multiple decision specialties. One EvaluatorDPT model.**
 
-EvaluatorDPT S12C11 accepts **Context + Objective** and returns native **YES / NO / TBD** probabilities plus 38 raw Values and Emotion signals. The selected checkpoint is frozen under SHA-256 `af18f48aff21aca944f52a68d7879df2932f3934231996bdf47b1cc952cc47d2`.
+EvaluatorDPT accepts **Context + Objective** and returns native **YES / NO / TBD** probabilities plus 38 raw Values and Emotion signals. The selected checkpoint is frozen under SHA-256 `af18f48aff21aca944f52a68d7879df2932f3934231996bdf47b1cc952cc47d2`.
 
 | Evidence | Result | Status |
 |---|---:|---|
-| New sealed C11 reasoning holdout | **89.64% Macro-F1** (900 records) | Verified |
-| Paired improvement over C10 | **+17.66%**; 95% CI [14.74%, 20.66%] | Verified |
+| New sealed EvaluatorDPT reasoning holdout | **89.64% Macro-F1** (900 records) | Verified |
+| Paired improvement over prior checkpoint | **+17.66%**; 95% CI [14.74%, 20.66%] | Verified |
 | Current reasoning retention | **95.83% Macro-F1** | Verified |
 | Optional 38-to-3 runtime Decision agreement | **91.49% agreement** (3,795 records) | Verified |
 
-The Macro-F1 results use the native Decision head. The optional runtime result is agreement with the frozen C11 Decision—not gold-label accuracy—and is excluded from base-model F1.
+The Macro-F1 results use the native Decision head. The optional runtime result is agreement with the frozen EvaluatorDPT Decision—not gold-label accuracy—and is excluded from base-model F1.
 
 ### Capability coverage
 
-| Specialty | EvaluatorDPT S12C11 | Status |
+| Specialty | EvaluatorDPT | Status |
 |---|---|---|
 | Native governed reasoning | YES / NO / TBD plus family-separated skill results | Verified |
 | Raw Values and Emotion evidence | Native V10 + E28 continuous outputs | Supported |
-| Response judging | **100.00% Macro-F1** on 99 C11 sealed records | Verified |
+| Response judging | **100.00% Macro-F1** on 99 EvaluatorDPT sealed records | Verified |
 | Numerical and temporal reasoning | **72.85% / 78.39% Macro-F1** | Capability enhancement |
 | Broad typed selection and long-context equivalence | Additional development required | Planned — Capability enhancement |
 
-The earlier C10 same-record Decima and Decision-0 diagnostics remain preserved as historical lineage evidence. The current C11 package adds a complete family-aligned table across EvaluatorDPT, Strands, Decima, and Decision-0 without filling unmeasured cells.
+The earlier prior checkpoint same-record Decima and Decision-0 diagnostics remain preserved as historical lineage evidence. The current EvaluatorDPT package adds a complete family-aligned table across EvaluatorDPT, Strands, Decima, and Decision-0 without filling unmeasured cells.
 
 ## Public Scope
 
@@ -65,7 +65,7 @@ The central operational pattern is separation between model distribution and dep
 
 ## Public Evidence Position
 
-The repository records evaluation evidence for the selected S12C11 research checkpoint. No model weights, configuration, or tokenizer artifacts are distributed here. The primary public claim is operational: bounded routing, governed fallback behavior, policy-separable deployment, and auditable decision handling.
+The repository records evaluation evidence for the selected current EvaluatorDPT research checkpoint. No model weights, configuration, or tokenizer artifacts are distributed here. The primary public claim is operational: bounded routing, governed fallback behavior, policy-separable deployment, and auditable decision handling.
 
 Release-specific metrics, calibration summaries, ablations, and robustness notes are maintained under `evaluation/` and the model card.
 
