@@ -1,12 +1,12 @@
-
 # Evaluation
 
 Human-readable evaluation and analysis reports for the public model lineage.
 
 ## Current selected model
 
-- C11 evaluation summary: `evaluation/C11_EVALUATION_SUMMARY.md`
+- Current evaluation summary: `evaluation/C12_EVALUATION_SUMMARY.md`
+- Evidence manifest: `evaluation/C12_EVIDENCE_MANIFEST.json`
 - Model card: `model_card/MODEL_CARD.md`
-- Competitive evidence: `competitive-comparison/c11/`
+- Established same-record competitive reference: `competitive-comparison/c11/`
 
-C10 and earlier packages remain preserved as historical lineage evidence. Raw logs, per-example dumps, model weights, and private datasets are not distributed here.
+The competitive reference was produced with an earlier frozen EvaluatorDPT checkpoint and is not attributed to the current selected checkpoint. Earlier evaluation packages remain preserved as lineage evidence. Raw logs, per-example predictions, model weights, tokenizer artifacts, and private datasets are not distributed here.

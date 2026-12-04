@@ -1,0 +1,28 @@
+{
+  "schema_version": "evaluatordpt-public-evidence-manifest.v1",
+  "model_name": "EvaluatorDPT",
+  "as_of_date": "2026-12-03",
+  "classification": "AI_REVIEWED_EXPLORATORY_NOT_HUMAN_VALIDATED",
+  "artifacts": {
+    "evaluation_summary": {
+      "path": "evaluation/C12_EVALUATION_SUMMARY.md",
+      "bytes": 1938,
+      "sha256": "298ca8d8be148597a75f28703715fa885eab4867104d3837e2d88f23d1bbfa17"
+    },
+    "canonical_metrics_reference": {
+      "sha256": "0b7e1efea332b50c8ee298596a785a5ed084a83c66601c13242750e412415101"
+    },
+    "claims_ledger": {
+      "sha256": "1dc6a9d00a91a983d58a3dcd4ac0eb5b546f43c59f59f3c670b7936ab4cf9d8d"
+    },
+    "optional_runtime_freeze": {
+      "sha256": "e22962226830084ad4e19800c96c6a529cc14c1e5ad1b4c5ae98d59f4dd92422"
+    }
+  },
+  "boundaries": {
+    "model_weights_published": false,
+    "datasets_published": false,
+    "predictions_published": false,
+    "current_same_record_competitor_evaluation": false
+  }
+}

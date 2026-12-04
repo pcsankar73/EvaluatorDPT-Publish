@@ -1,20 +1,22 @@
-
-# Model Card — EvaluatorDPT (Selected: 2026-12-02)
+# Model Card — EvaluatorDPT (Selected: 2026-12-03)
 
 ## Model Identity
 
 | Field | Value |
 |---|---|
 | Model name | EvaluatorDPT |
-| Selection date | 2026-12-02 |
 | Model version | Current private EvaluatorDPT checkpoint |
-| Checkpoint SHA-256 | `af18f48aff21aca944f52a68d7879df2932f3934231996bdf47b1cc952cc47d2` |
-| Parent | Prior EvaluatorDPT checkpoint |
 | Base model | `bert-base-uncased` |
 | Max sequence length | 128 |
 | Input | Context + Objective |
 | Native output | YES / NO / TBD probabilities + raw V10 (10) + raw E28 (28) activations |
-| Distribution status | Private; no weights or tokenizer artifacts are published |
+| Distribution status | Private; no weights, tokenizer artifacts, datasets, or predictions are published |
+
+## Architecture
+
+`Context + Objective → BERT-base shared encoder → Decision head (3) + V10 head (10) + E28 head (28)`
+
+The three heads read the shared encoder representation. The native Decision head does not consume V10/E28 predictions. The optional 38-to-3 runtime operates downstream on preserved auxiliary activations, does not modify the checkpoint, and is excluded from base-model F1.
 
 ## Purpose and Intended Use
 
@@ -24,47 +26,61 @@ EvaluatorDPT is a bounded decision model for governed routing, evidence sufficie
 
 | Evaluation | N | Result | Status |
 |---|---:|---:|---|
-| New sealed reasoning holdout | 900 | **89.64% Macro-F1** | Verified exploratory |
-| Paired prior-checkpoint baseline on the same records | 900 | 71.97% Macro-F1 | Verified |
-| Current reasoning retention | — | 95.83% Macro-F1 | Verified |
-| Historical reasoning | — | 89.63% Macro-F1 | Verified |
-| Transfer retention | — | 68.33% Macro-F1 | Verified |
+| Targeted quantitative, uncertainty and temporal evaluation | 900 | **77.67% Macro-F1** | Verified exploratory |
+| Prior frozen checkpoint on the same records | 900 | 62.88% Macro-F1 | Verified |
+| Current reasoning benchmark | — | 96.33% Macro-F1 | Verified |
+| Historical reasoning benchmark | — | 89.56% Macro-F1 | Verified |
+| Transfer benchmark | — | 66.59% Macro-F1 | Verified |
 
-The paired improvement is **+17.66%**, with a 10,000-resample scenario-family bootstrap 95% interval of **[14.74%, 20.66%]**. Results apply only to their named datasets.
+The paired improvement is **+14.80 points**, with a 10,000-resample scenario-family bootstrap 95% interval of **[+12.01, +17.63]**. Results apply only to the named evaluations.
 
-## Same-Record Cross-Model Evidence
+### Per-class F1 on the targeted evaluation
 
-| System | Records | Macro-F1 |
-|---|---:|---:|
-| EvaluatorDPT | 900 | **89.64%** |
-| Strands Decider 2B | 900 | 90.65% |
-| Decima Agent 2.3 | 900 | 25.44% |
-| HUMMBL Decision-0 | 900 | 29.47% |
+| YES | NO | TBD |
+|---:|---:|---:|
+| 61.26% | 71.76% | 100.00% |
 
-The full EvaluatorDPT-versus-Strands difference is -1.01 points with 95% CI [-3.81, +1.72], so overall superiority is not established. On the prespecified 540-record core-strength view, EvaluatorDPT scored 100.00% versus 89.98% for Strands (+10.02 points; 95% CI [+7.55, +12.67]). This is an exploratory same-record adapter comparison, not a native competitor benchmark.
+### Target reasoning skills
+
+| Skill | Macro-F1 |
+|---|---:|
+| Numerical / quantitative | 71.59% |
+| Probabilistic uncertainty | 82.90% |
+| Temporal validity | 76.96% |
+
+## Established Cross-Model Reference
+
+An earlier frozen EvaluatorDPT checkpoint and three reference systems were scored on the same 900 reasoning records:
+
+| System | Macro-F1 |
+|---|---:|
+| EvaluatorDPT | **89.64%** |
+| Strands Decider 2B | 90.65% |
+| Decima Agent 2.3 | 25.44% |
+| HUMMBL Decision-0 | 29.47% |
+
+This is an exploratory same-record frozen-adapter reference. It is not a comparison of the currently selected checkpoint and does not replace native competitor benchmarks.
 
 ## Auxiliary Outputs
 
-current EvaluatorDPT preserves all ten V10 and twenty-eight E28 raw activations.
+EvaluatorDPT preserves all ten V10 and twenty-eight E28 raw activations.
 
 | Head | Native Micro-F1 |
 |---|---:|
-| V10 | 4.94% |
-| E28 | 31.31% |
+| V10 | 5.46% |
+| E28 | 31.18% |
 
-Model selection and reported F1 values use the naked model. Calibrated runtime steering, runtime calibration, feedback bias, policy controls, and downstream downstream decoding are excluded.
+Model selection and reported gold-label F1 values use the naked model. Calibrated runtime steering, runtime calibration, feedback bias, policy controls, and downstream downstream decoding are excluded.
 
 ## Optional Standard Runtime
 
-The separately calibrated EvaluatorDPT 38-to-3 runtime reached **91.49% agreement** and **91.43% Macro-F1** against the frozen EvaluatorDPT Decision across 3,795 records. Raw Decision and V10/E28 logits are preserved. This is downstream agreement—not gold-label accuracy—and remains excluded from base-model F1.
-
-Runtime calibration freeze SHA-256: `13b30157d5bebc665551ca1ec2e5194ff8ced65aea66950966e71b1d5bc06da4`.
+The separately calibrated EvaluatorDPT 38-to-3 runtime reached **92.99% agreement** and **92.96% Macro-F1** against the frozen EvaluatorDPT Decision across 3,795 records. Raw Decision and V10/E28 logits are preserved. This is downstream agreement—not gold-label accuracy—and remains excluded from base-model F1.
 
 ## Limitations
 
-- The sealed evaluation labels are AI-reviewed exploratory labels, not independently human-validated ground truth.
-- Numerical/quantitative, probabilistic uncertainty, and temporal reasoning remain the weakest measured reasoning families.
+- The targeted evaluation labels are AI-reviewed exploratory labels, not independently human-validated ground truth.
+- YES recall is 51.67% on the targeted evaluation.
+- Numerical reasoning remains the weakest target skill; deadline, time-zone, absolute-difference and several probability subfamilies remain weak.
 - The registered evaluation path is one 128-token window; native long-context equivalence remains a capability-enhancement area.
-- The four-system comparison uses the same frozen EvaluatorDPT records but frozen cross-model label adapters; it does not replace native competitor benchmarks.
 - New domains require separate validation, calibration review, threshold selection, and error audit.
-- The checkpoint is not distributed from GitHub or Hugging Face.
+- The current checkpoint is not distributed from GitHub or Hugging Face.
