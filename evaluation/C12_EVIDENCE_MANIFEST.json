@@ -6,14 +6,19 @@
   "artifacts": {
     "evaluation_summary": {
       "path": "evaluation/C12_EVALUATION_SUMMARY.md",
-      "bytes": 1938,
-      "sha256": "298ca8d8be148597a75f28703715fa885eab4867104d3837e2d88f23d1bbfa17"
+      "bytes": 2365,
+      "sha256": "f118d77ddcd1f8ca066a9cf5d234c08c33caae5bd097d07e0445074c5e5466c9"
+    },
+    "same_record_competitor_comparison": {
+      "path": "evaluation/CURRENT_SAME_RECORD_COMPETITOR_COMPARISON.md",
+      "bytes": 1934,
+      "sha256": "59533d2166c3844eb4afa58577dcba15e6eac58f026cb0f3ea2fd13585690c09"
     },
     "canonical_metrics_reference": {
-      "sha256": "0b7e1efea332b50c8ee298596a785a5ed084a83c66601c13242750e412415101"
+      "sha256": "a67a19d4df51f3b866a6a4981b11b26728c01c9e302ae7f7d616f7a0ba4d6b10"
     },
     "claims_ledger": {
-      "sha256": "1dc6a9d00a91a983d58a3dcd4ac0eb5b546f43c59f59f3c670b7936ab4cf9d8d"
+      "sha256": "e885b26357930566bbd23f67d4a2dfca1c48fab12b557150e39dd82c1c2ef356"
     },
     "optional_runtime_freeze": {
       "sha256": "e22962226830084ad4e19800c96c6a529cc14c1e5ad1b4c5ae98d59f4dd92422"
@@ -23,6 +28,7 @@
     "model_weights_published": false,
     "datasets_published": false,
     "predictions_published": false,
-    "current_same_record_competitor_evaluation": false
+    "current_same_record_competitor_evaluation": true,
+    "competitor_predictions_reused_without_rerun": true
   }
 }

@@ -13,6 +13,7 @@ EvaluatorDPT accepts **Context + Objective** and returns native **YES / NO / TBD
 | Targeted quantitative, uncertainty and temporal evaluation | **77.67% Macro-F1** (900 records) | Verified exploratory |
 | Paired improvement over the prior frozen checkpoint | **+14.80 points**; 95% CI [+12.01, +17.63] | Verified |
 | Current reasoning benchmark | **96.33% Macro-F1** | Verified |
+| Same-record cross-model reasoning reference | **90.29% Macro-F1** (900 records) | Verified exploratory |
 | Optional 38-to-3 runtime Decision agreement | **92.99%** (3,795 records) | Verified |
 
 The Macro-F1 results use the native Decision head. The optional runtime result is agreement with the frozen EvaluatorDPT Decision—not gold-label accuracy—and is excluded from base-model F1.
@@ -37,18 +38,18 @@ The 900-record evaluation is an AI-reviewed exploratory reference, not independe
 | Evidence-based response judging | 100.00% on the established reasoning reference | Verified reference |
 | Broad typed selection and long-context equivalence | Additional development required | Planned — Capability enhancement |
 
-## Established Cross-Model Reference
+## Current Same-Record Cross-Model Reference
 
-An earlier frozen EvaluatorDPT checkpoint was compared with Strands, Decima and Decision-0 on the same 900 reasoning records. That reference remains useful for capability comparison, but it is **not** a head-to-head evaluation of the currently selected checkpoint.
+The current selected EvaluatorDPT checkpoint was scored on the established 900-record reasoning reference. Frozen competitor predictions were reused unchanged; no competitor inference was repeated.
 
 | System | Macro-F1 on the established 900-record reference |
 |---|---:|
-| EvaluatorDPT | **89.64%** |
-| Strands Decider 2B | 90.65% |
+| Strands Decider 2B | **90.65%** |
+| EvaluatorDPT | **90.29%** |
 | Decima Agent 2.3 | 25.44% |
 | HUMMBL Decision-0 | 29.47% |
 
-This is exploratory frozen-adapter evidence and does not replace each competitor's native benchmark protocol.
+EvaluatorDPT minus Strands is **-0.36 points**, with a paired scenario-family bootstrap 95% interval of **[-3.03,+2.23]**. The systems are statistically unresolved overall on this reference. EvaluatorDPT reached 100% Macro-F1 on abductive, analogical, causal/counterfactual, commonsense, inductive, and response-judging families. This remains exploratory evidence and does not replace native competitor benchmarks.
 
 ## Public Scope
 

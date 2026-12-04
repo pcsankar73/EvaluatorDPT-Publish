@@ -42,9 +42,20 @@ Raw V10/E28 activations remain available on every record and are not replaced by
 
 The separately calibrated EvaluatorDPT 38→3 runtime reached **92.99% agreement** and **92.96% Macro-F1** against the frozen EvaluatorDPT Decision across 3,795 records. Raw Decision and V10/E28 logits are preserved. Runtime steering is excluded from every base-model F1 result.
 
+## Current same-record cross-model reference
+
+| System | Macro-F1 |
+|---|---:|
+| Strands Decider 2B | **90.65%** |
+| EvaluatorDPT | **90.29%** |
+| HUMMBL Decision-0 | 29.47% |
+| Decima Agent 2.3 | 25.44% |
+
+Only EvaluatorDPT was newly executed. Frozen competitor predictions were reused unchanged. EvaluatorDPT minus Strands is **-0.36 points**, with a paired scenario-family bootstrap 95% CI of **[-3.03,+2.23]**.
+
 ## Scientific boundaries
 
 - runtime calibration, policy steering, feedback bias, and downstream decoding were not used in the base evaluation.
-- Competitor models were not rerun on these 900 records; no current same-record competitor claim is made.
+- The cross-model reference uses a separate established 900-record reasoning set, not the targeted evaluation above.
 - The evaluation is exploratory and AI-reviewed, not independent human ground truth.
 - YES recall is 51.67%; numerical and several deadline/time-zone/probability subfamilies remain improvement areas.

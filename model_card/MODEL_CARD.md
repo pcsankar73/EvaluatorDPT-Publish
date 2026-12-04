@@ -29,6 +29,7 @@ EvaluatorDPT is a bounded decision model for governed routing, evidence sufficie
 | Targeted quantitative, uncertainty and temporal evaluation | 900 | **77.67% Macro-F1** | Verified exploratory |
 | Prior frozen checkpoint on the same records | 900 | 62.88% Macro-F1 | Verified |
 | Current reasoning benchmark | — | 96.33% Macro-F1 | Verified |
+| Same-record cross-model reasoning reference | 900 | 90.29% Macro-F1 | Verified exploratory |
 | Historical reasoning benchmark | — | 89.56% Macro-F1 | Verified |
 | Transfer benchmark | — | 66.59% Macro-F1 | Verified |
 
@@ -48,18 +49,18 @@ The paired improvement is **+14.80 points**, with a 10,000-resample scenario-fam
 | Probabilistic uncertainty | 82.90% |
 | Temporal validity | 76.96% |
 
-## Established Cross-Model Reference
+## Current Same-Record Cross-Model Reference
 
-An earlier frozen EvaluatorDPT checkpoint and three reference systems were scored on the same 900 reasoning records:
+The current selected EvaluatorDPT checkpoint and three frozen reference-system prediction sets were evaluated on the same 900 reasoning records:
 
 | System | Macro-F1 |
 |---|---:|
-| EvaluatorDPT | **89.64%** |
-| Strands Decider 2B | 90.65% |
+| Strands Decider 2B | **90.65%** |
+| EvaluatorDPT | **90.29%** |
 | Decima Agent 2.3 | 25.44% |
 | HUMMBL Decision-0 | 29.47% |
 
-This is an exploratory same-record frozen-adapter reference. It is not a comparison of the currently selected checkpoint and does not replace native competitor benchmarks.
+EvaluatorDPT minus Strands is **-0.36 points**, with a paired scenario-family bootstrap 95% CI of **[-3.03,+2.23]**; the interval includes zero. Only EvaluatorDPT was newly executed, while frozen competitor predictions were reused unchanged. This exploratory reference does not replace native competitor benchmarks.
 
 ## Auxiliary Outputs
 
