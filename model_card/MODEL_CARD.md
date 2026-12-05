@@ -71,7 +71,7 @@ EvaluatorDPT preserves all ten V10 and twenty-eight E28 raw activations.
 | V10 | 5.46% |
 | E28 | 31.18% |
 
-Model selection and reported gold-label F1 values use the naked model. Calibrated runtime steering, runtime calibration, feedback bias, policy controls, and downstream downstream decoding are excluded.
+Model selection and reported gold-label F1 values use the naked model. Calibrated runtime steering, feedback bias, policy controls, and downstream decoding are excluded.
 
 ## Optional Standard Runtime
 

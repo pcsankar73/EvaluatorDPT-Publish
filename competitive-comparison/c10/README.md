@@ -8,7 +8,6 @@ This package presents measured EvaluatorDPT S12C10 evidence alongside Decima Age
 |---|---|
 | `MEASURED_COMPARISONS.md` | Results and limitations |
 | `ARCHITECTURE_CAPABILITY_MATRIX.md` | Architecture, specialties, and integration |
-| `SALES_BRIEF.md` | Concise customer-facing narrative |
 | `CLAIMS_AND_CAVEATS.md` | Approved and prohibited wording |
 | `SHA256_MANIFEST.json` | Integrity hashes for this package |
 

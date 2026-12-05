@@ -2,7 +2,7 @@
 
 Selected checkpoint SHA-256: `2bdd0772c545222e6961b463a9f3bfa4ebcb77e0d34aa16da1b0b9f79b8133b6`.
 
-All scores below use the native model heads. runtime calibration, policy steering, feedback bias, and downstream decoding are excluded.
+All scores below use the native model heads. Runtime calibration, policy steering, feedback bias, and downstream decoding are excluded.
 
 ## Decision evidence
 

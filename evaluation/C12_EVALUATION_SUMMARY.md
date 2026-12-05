@@ -55,7 +55,7 @@ Only EvaluatorDPT was newly executed. Frozen competitor predictions were reused 
 
 ## Scientific boundaries
 
-- runtime calibration, policy steering, feedback bias, and downstream decoding were not used in the base evaluation.
+- Runtime calibration, policy steering, feedback bias, and downstream decoding were not used in the base evaluation.
 - The cross-model reference uses a separate established 900-record reasoning set, not the targeted evaluation above.
 - The evaluation is exploratory and AI-reviewed, not independent human ground truth.
 - YES recall is 51.67%; numerical and several deadline/time-zone/probability subfamilies remain improvement areas.

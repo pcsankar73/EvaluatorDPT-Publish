@@ -18,13 +18,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 871,
-      "sha256": "cc00c3b74ec2c49932767b09ed6b4d8ff748d2101e550c610dd9bda144bd2d29"
-    },
-    {
-      "path": "SALES_BRIEF.md",
-      "bytes": 1640,
-      "sha256": "40b5b1d6f6c518b47586b87f4310a8cf6ee80184dc15d2d92897df788f165013"
+      "bytes": 814,
+      "sha256": "1e0b0c71c54a42a23794b803e44d5d99c5e378c007daca8ec4afbe8ad66d6f41"
     }
   ]
 }

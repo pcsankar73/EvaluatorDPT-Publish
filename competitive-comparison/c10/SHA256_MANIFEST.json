@@ -9,7 +9,7 @@
     {
       "path": "CLAIMS_AND_CAVEATS.md",
       "bytes": 1545,
-      "sha256": "58dc2c033d4b88e242ea3b3f1f467c92375a490a9bc22106c60101d0a03f43f1"
+      "sha256": "9167fd9e1804a844bd5a7c5abcb56d825c82d5b63a1e424c0073ddf2253538d3"
     },
     {
       "path": "MEASURED_COMPARISONS.md",
@@ -18,13 +18,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 842,
-      "sha256": "df5f1546abbfc55e2864d6b3d7645b35e432210c21092e0572b47bca1c17bf5e"
-    },
-    {
-      "path": "SALES_BRIEF.md",
-      "bytes": 1683,
-      "sha256": "f58c0a9c59404933d292e6341587725575daf4747446ff77cec1765594ecb0da"
+      "bytes": 785,
+      "sha256": "14521f7d54f4efdbce672cffc6b3e352875345c6ba996f19c952aa0f86438468"
     }
   ]
 }
