@@ -10,21 +10,21 @@ EvaluatorDPT accepts **Context + Objective** and returns native **YES / NO / TBD
 
 | Current evidence | Result | Status |
 |---|---:|---|
-| Targeted quantitative, uncertainty and temporal evaluation | **77.67% Macro-F1** (900 records) | Verified exploratory |
-| Paired improvement over the prior frozen checkpoint | **+14.80 points**; 95% CI [+12.01, +17.63] | Verified |
+| Loan and cybersecurity application decisions | **88.23% Macro-F1** (900 records) | Verified exploratory |
+| Paired improvement over the prior frozen checkpoint | **+22.86 points**; 95% CI [+20.08, +25.66] | Verified |
 | Current reasoning benchmark | **96.33% Macro-F1** | Verified |
-| Same-record cross-model reasoning reference | **90.29% Macro-F1** (900 records) | Verified exploratory |
-| Optional 38-to-3 runtime Decision agreement | **92.99%** (3,795 records) | Verified |
+| Same-record cross-model reasoning reference | **90.93% Macro-F1** (900 records) | Verified exploratory |
+| Current-checkpoint runtime calibration | Not yet performed | Separate planned step |
 
-The Macro-F1 results use the native Decision head. The optional runtime result is agreement with the frozen EvaluatorDPT Decision—not gold-label accuracy—and is excluded from base-model F1.
+The Macro-F1 results use the native Decision head. Calibrated runtime steering, downstream decoding, and policy controls are excluded.
 
 ### Target reasoning skills
 
 | Skill | Macro-F1 |
 |---|---:|
-| Numerical / quantitative | **71.59%** |
-| Probabilistic uncertainty | **82.90%** |
-| Temporal validity | **76.96%** |
+| Numerical / quantitative | **75.97%** |
+| Probabilistic uncertainty | **75.52%** |
+| Temporal validity | **77.52%** |
 
 The 900-record evaluation is an AI-reviewed exploratory reference, not independently human-validated ground truth.
 
@@ -34,7 +34,7 @@ The 900-record evaluation is an AI-reviewed exploratory reference, not independe
 |---|---|---|
 | Native governed reasoning | YES / NO / TBD plus family-separated skill results | Verified |
 | Raw Values and Emotion evidence | Native V10 + E28 continuous outputs | Supported |
-| Quantitative, uncertainty and temporal decisions | **77.67% Macro-F1** on 900 targeted records | Verified exploratory |
+| Loan and cybersecurity application decisions | **88.23% Macro-F1** on 900 records | Verified exploratory |
 | Evidence-based response judging | 100.00% on the established reasoning reference | Verified reference |
 | Broad typed selection and long-context equivalence | Additional development required | Planned — Capability enhancement |
 
@@ -44,12 +44,23 @@ The current selected EvaluatorDPT checkpoint was scored on the established 900-r
 
 | System | Macro-F1 on the established 900-record reference |
 |---|---:|
+| EvaluatorDPT | **90.93%** |
 | Strands Decider 2B | **90.65%** |
-| EvaluatorDPT | **90.29%** |
 | Decima Agent 2.3 | 25.44% |
 | HUMMBL Decision-0 | 29.47% |
 
-EvaluatorDPT minus Strands is **-0.36 points**, with a paired scenario-family bootstrap 95% interval of **[-3.03,+2.23]**. The systems are statistically unresolved overall on this reference. EvaluatorDPT reached 100% Macro-F1 on abductive, analogical, causal/counterfactual, commonsense, inductive, and response-judging families. This remains exploratory evidence and does not replace native competitor benchmarks.
+EvaluatorDPT minus Strands is **+0.28 points**, with a paired scenario-family bootstrap 95% interval of **[-2.23,+2.72]**. The systems are statistically unresolved overall on this reference. EvaluatorDPT reached 100% Macro-F1 on abductive, analogical, causal/counterfactual, commonsense, inductive, and response-judging families. This remains exploratory evidence and does not replace native competitor benchmarks.
+
+## Same-Record Loan and Cybersecurity Reference
+
+| System | Macro-F1 on the 900-record application reference |
+|---|---:|
+| **EvaluatorDPT** | **88.23%** |
+| Strands Decider 2B | 78.82% |
+| HUMMBL Decision-0 | 23.76% |
+| Decima Agent 2.3 | 20.56% |
+
+EvaluatorDPT minus Strands is **+9.41 points**, with a paired scenario-family bootstrap 95% interval of **[+6.14,+12.79]**. The reference is an adapted Context + Objective → YES/NO/TBD comparison and does not replace native competitor benchmarks.
 
 ## Public Scope
 
@@ -82,7 +93,7 @@ EvaluatorDPT is intended for governed AI workflows such as compliance and risk r
 | Area | Location |
 |---|---|
 | Model card | `model_card/MODEL_CARD.md` |
-| Evaluation summary | `evaluation/` |
+| Current evaluation summary | `evaluation/C15_EVALUATION_SUMMARY.md` |
 | Established competitive evidence | `competitive-comparison/c11/` |
 | Governance policy | `governance/` |
 | Data schema | `data_schema/` |

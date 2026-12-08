@@ -1,4 +1,4 @@
-# Model Card — EvaluatorDPT (Selected: 2026-12-03)
+# Model Card — EvaluatorDPT (Selected: 2026-12-07)
 
 ## Model Identity
 
@@ -26,28 +26,28 @@ EvaluatorDPT is a bounded decision model for governed routing, evidence sufficie
 
 | Evaluation | N | Result | Status |
 |---|---:|---:|---|
-| Targeted quantitative, uncertainty and temporal evaluation | 900 | **77.67% Macro-F1** | Verified exploratory |
-| Prior frozen checkpoint on the same records | 900 | 62.88% Macro-F1 | Verified |
+| Loan and cybersecurity application decisions | 900 | **88.23% Macro-F1** | Verified exploratory |
+| Prior frozen checkpoint on the same records | 900 | 65.37% Macro-F1 | Verified |
 | Current reasoning benchmark | — | 96.33% Macro-F1 | Verified |
-| Same-record cross-model reasoning reference | 900 | 90.29% Macro-F1 | Verified exploratory |
-| Historical reasoning benchmark | — | 89.56% Macro-F1 | Verified |
-| Transfer benchmark | — | 66.59% Macro-F1 | Verified |
+| Same-record cross-model reasoning reference | 900 | 90.93% Macro-F1 | Verified exploratory |
+| Historical reasoning benchmark | — | 90.51% Macro-F1 | Verified |
+| Transfer benchmark | — | 68.57% Macro-F1 | Verified |
 
-The paired improvement is **+14.80 points**, with a 10,000-resample scenario-family bootstrap 95% interval of **[+12.01, +17.63]**. Results apply only to the named evaluations.
+The paired application-reference improvement is **+22.86 points**, with a 10,000-resample scenario-family bootstrap 95% interval of **[+20.08, +25.66]**. Results apply only to the named evaluations.
 
 ### Per-class F1 on the targeted evaluation
 
 | YES | NO | TBD |
 |---:|---:|---:|
-| 61.26% | 71.76% | 100.00% |
+| 85.14% | 83.93% | 95.62% |
 
 ### Target reasoning skills
 
 | Skill | Macro-F1 |
 |---|---:|
-| Numerical / quantitative | 71.59% |
-| Probabilistic uncertainty | 82.90% |
-| Temporal validity | 76.96% |
+| Numerical / quantitative | 75.97% |
+| Probabilistic uncertainty | 75.52% |
+| Temporal validity | 77.52% |
 
 ## Current Same-Record Cross-Model Reference
 
@@ -55,12 +55,23 @@ The current selected EvaluatorDPT checkpoint and three frozen reference-system p
 
 | System | Macro-F1 |
 |---|---:|
+| EvaluatorDPT | **90.93%** |
 | Strands Decider 2B | **90.65%** |
-| EvaluatorDPT | **90.29%** |
 | Decima Agent 2.3 | 25.44% |
 | HUMMBL Decision-0 | 29.47% |
 
-EvaluatorDPT minus Strands is **-0.36 points**, with a paired scenario-family bootstrap 95% CI of **[-3.03,+2.23]**; the interval includes zero. Only EvaluatorDPT was newly executed, while frozen competitor predictions were reused unchanged. This exploratory reference does not replace native competitor benchmarks.
+EvaluatorDPT minus Strands is **+0.28 points**, with a paired scenario-family bootstrap 95% CI of **[-2.23,+2.72]**; the interval includes zero. Frozen model predictions were reused unchanged. This exploratory reference does not replace native competitor benchmarks.
+
+### Same-record Loan and Cybersecurity comparison
+
+| System | Macro-F1 |
+|---|---:|
+| **EvaluatorDPT** | **88.23%** |
+| Strands Decider 2B | 78.82% |
+| HUMMBL Decision-0 | 23.76% |
+| Decima Agent 2.3 | 20.56% |
+
+EvaluatorDPT minus Strands is **+9.41 points**, with a paired scenario-family bootstrap 95% CI of **[+6.14,+12.79]**.
 
 ## Auxiliary Outputs
 
@@ -68,20 +79,20 @@ EvaluatorDPT preserves all ten V10 and twenty-eight E28 raw activations.
 
 | Head | Native Micro-F1 |
 |---|---:|
-| V10 | 5.46% |
-| E28 | 31.18% |
+| V10 | 3.25% |
+| E28 | 33.11% |
 
 Model selection and reported gold-label F1 values use the naked model. Calibrated runtime steering, feedback bias, policy controls, and downstream decoding are excluded.
 
 ## Optional Standard Runtime
 
-The separately calibrated EvaluatorDPT 38-to-3 runtime reached **92.99% agreement** and **92.96% Macro-F1** against the frozen EvaluatorDPT Decision across 3,795 records. Raw Decision and V10/E28 logits are preserved. This is downstream agreement—not gold-label accuracy—and remains excluded from base-model F1.
+Runtime calibration has not yet been performed for the current selected checkpoint. Raw Decision and V10/E28 activations remain preserved. Any future calibrated runtime will be versioned and reported separately from base-model F1.
 
 ## Limitations
 
 - The targeted evaluation labels are AI-reviewed exploratory labels, not independently human-validated ground truth.
-- YES recall is 51.67% on the targeted evaluation.
-- Numerical reasoning remains the weakest target skill; deadline, time-zone, absolute-difference and several probability subfamilies remain weak.
+- Objective-change application cases remain weak at 31.15% Macro-F1.
+- Numerical application decisions remain below other application skills at 73.95% Macro-F1.
 - The registered evaluation path is one 128-token window; native long-context equivalence remains a capability-enhancement area.
 - New domains require separate validation, calibration review, threshold selection, and error audit.
 - The current checkpoint is not distributed from GitHub or Hugging Face.

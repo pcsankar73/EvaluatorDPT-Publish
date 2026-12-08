@@ -1,0 +1,35 @@
+{
+  "schema_version": "evaluatordpt-public-evidence-manifest.v1",
+  "model_name": "EvaluatorDPT",
+  "as_of_date": "2026-12-07",
+  "classification": "AI_REVIEWED_EXPLORATORY_NOT_HUMAN_VALIDATED",
+  "artifacts": {
+    "evaluation_summary": {
+      "path": "evaluation/C15_EVALUATION_SUMMARY.md",
+      "bytes": 2885,
+      "sha256": "f5423ca172d2ed96c94ee288f737fd443e2c1908ee528cc601d1458669c036ff"
+    },
+    "same_record_competitor_comparison": {
+      "path": "evaluation/CURRENT_SAME_RECORD_COMPETITOR_COMPARISON.md",
+      "bytes": 2431,
+      "sha256": "7b23f147abc7076b35709927699227dd45594067e8d94560b4b2cad0ae5fe8b8"
+    },
+    "private_application_reference": {
+      "sha256": "b845a1c2d155d1bcf8a623d0987e7de6a2d044701efc98ee148f10be74cf3c4b"
+    },
+    "private_nine_skill_reference": {
+      "sha256": "176186d5e7f284bf7bc82f5caa07692e2ac91d99f9f320e9146dcc642c819f17"
+    },
+    "private_checkpoint": {
+      "sha256": "361d9699e30366ddb96fa94d2b43a90708e03f411539aa5eedf71a8c948a86b8"
+    }
+  },
+  "boundaries": {
+    "model_weights_published": false,
+    "datasets_published": false,
+    "predictions_published": false,
+    "current_same_record_competitor_evaluation": true,
+    "competitor_predictions_reused_without_rerun": true,
+    "current_checkpoint_runtime_calibrated": false
+  }
+}
