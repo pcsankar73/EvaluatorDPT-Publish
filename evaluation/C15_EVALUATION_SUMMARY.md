@@ -1,6 +1,6 @@
 # EvaluatorDPT Evaluation Summary
 
-**Selected:** 2026-12-07  
+**Selected:** 2026-12-07
 **Classification:** AI-reviewed exploratory evidence; not independently human-validated
 
 All scores below use the native EvaluatorDPT Decision head. Runtime calibration, downstream decoding, calibrated Identityware P, and policy steering are excluded.

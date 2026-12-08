@@ -6,8 +6,8 @@
   "artifacts": {
     "evaluation_summary": {
       "path": "evaluation/C15_EVALUATION_SUMMARY.md",
-      "bytes": 2885,
-      "sha256": "f5423ca172d2ed96c94ee288f737fd443e2c1908ee528cc601d1458669c036ff"
+      "bytes": 2883,
+      "sha256": "25e30509b3eca2f3574fd0d086ff8ca42de0ddda589ef7220888eb81a95c5065"
     },
     "same_record_competitor_comparison": {
       "path": "evaluation/CURRENT_SAME_RECORD_COMPETITOR_COMPARISON.md",
