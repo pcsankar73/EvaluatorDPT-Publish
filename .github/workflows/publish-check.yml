@@ -1,0 +1,84 @@
+name: Publish Check
+
+# Only the Publishing Agent (AGT-0006) publishes to this public repository, on an SMM Agent
+# publication assignment that carries Sankar's approval of the exact revision, channel and audience.
+# Every content commit must carry these trailers:
+#   Published-By: AGT-0006
+#   Publication-Ref: PUB-...
+#   Dispatch-Message: MSG-YYYYMMDD-NNNN
+#   Approved-By: SMM-0001
+#   Approval-Ref: APR-...
+# Changes only under .github/ are governance changes and need no trailers.
+# Changed files are also checked for model weights, paper files, private paths, secrets and large files.
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Check publication record and content
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check the pushed commits
+        env:
+          BEFORE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+          AFTER: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
+        run: |
+          python3 - <<'CHECK'
+          import os, re, subprocess, sys
+          def git(*args): return subprocess.run(["git", *args], capture_output=True, text=True, check=True).stdout
+          before, after = os.environ.get("BEFORE", ""), os.environ["AFTER"]
+          if not before or set(before) == {"0"}:
+              commits = [after]
+          else:
+              commits = git("rev-list", "--no-merges", f"{before}..{after}").split()
+          trailers = {
+              "Published-By": re.compile(r"^AGT-0006$"),
+              "Publication-Ref": re.compile(r"^PUB-[A-Za-z0-9._-]{2,60}$"),
+              "Dispatch-Message": re.compile(r"^MSG-[0-9]{8}-[0-9]{4}$"),
+              "Approved-By": re.compile(r"^SMM-0001$"),
+              "Approval-Ref": re.compile(r"^APR-[A-Za-z0-9._-]{2,60}$"),
+          }
+          blocked_ext = re.compile(r"\.(pt|pth|bin|safetensors|ckpt|onnx|h5|pkl|joblib|tex|bib|env|pem|key|pfx|p12)$", re.I)
+          blocked_text = [
+              (re.compile(r"evaluator[-_ ]?private", re.I), "mentions Evaluator-Private"),
+              (re.compile(r"(password|secret|api[-_]?key|accountkey|access[-_]?token)\s*[:=]\s*\S{6,}", re.I), "looks like a secret"),
+              (re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----"), "contains a private key"),
+              (re.compile(r"\b(ghp_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16})\b"), "contains an access token"),
+              (re.compile(r"[A-Za-z0-9._%+-]+@(?!smsquared\.ai\b)(?!users\.noreply\.github\.com\b)[A-Za-z0-9.-]+\.[A-Za-z]{2,}"), "contains a non-company email address"),
+          ]
+          problems, changed = [], set()
+          for sha in commits:
+              files = [f for f in git("diff-tree", "--no-commit-id", "--name-only", "-r", "--root", sha).splitlines() if f]
+              changed.update(files)
+              if files and all(f.startswith(".github/") for f in files):
+                  continue
+              message = git("log", "-1", "--format=%B", sha)
+              found = dict(re.findall(r"^([A-Za-z-]+):\s*(.+?)\s*$", message, re.M))
+              for name, pattern in trailers.items():
+                  if not pattern.match(found.get(name, "")):
+                      problems.append(f"{sha[:7]}: missing or invalid trailer {name}")
+          for path in sorted(changed):
+              if not os.path.isfile(path): continue
+              if path.startswith(".github/"): continue
+              if blocked_ext.search(path): problems.append(f"{path}: file type may not be published"); continue
+              if os.path.getsize(path) > 5 * 1024 * 1024: problems.append(f"{path}: larger than 5 MB"); continue
+              try: text = open(path, encoding="utf-8").read()
+              except UnicodeDecodeError: continue
+              for pattern, reason in blocked_text:
+                  if pattern.search(text): problems.append(f"{path}: {reason}")
+          print(f"{len(commits)} commit(s), {len(changed)} changed file(s), {len(problems)} problem(s)")
+          for p in problems[:200]: print("  " + p)
+          sys.exit(1 if problems else 0)
+          CHECK
