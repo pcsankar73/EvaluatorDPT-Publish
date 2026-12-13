@@ -10,6 +10,9 @@ name: Publish Check
 #   Approval-Ref: APR-...
 # Changes only under .github/ are governance changes and need no trailers.
 # Changed files are also checked for model weights, paper files, private paths, secrets and large files.
+# The GitHub Pages site is published only on demand: the Publishing Agent runs this workflow manually
+# (workflow_dispatch); the check runs first and the site is published only when it passes.
+# Pushes never publish the site.
 on:
   push:
     branches:
@@ -82,3 +85,38 @@ jobs:
           for p in problems[:200]: print("  " + p)
           sys.exit(1 if problems else 0)
           CHECK
+
+  publish:
+    name: Publish the GitHub Pages site
+    if: github.event_name == 'workflow_dispatch'
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Build the site (same Jekyll build GitHub Pages used)
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+
+      - name: Upload the site
+        uses: actions/upload-pages-artifact@v3
+
+      - name: Publish
+        id: deployment
+        uses: actions/deploy-pages@v4
